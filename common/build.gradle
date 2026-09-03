@@ -4,6 +4,7 @@ plugins {
 }
 
 neoForge {
+    version = neoforge_version
     neoFormVersion = neo_form_version
     // Automatically enable AccessTransformers if the file exists
     def at = file('src/main/resources/META-INF/accesstransformer.cfg')
@@ -28,7 +29,7 @@ dependencies {
     annotationProcessor group: 'io.github.llamalad7', name: 'mixinextras-common', version: '0.3.5'
 
     api annotationProcessor("io.wispforest:owo-lib:${owo_version}")
-    compileOnly("io.wispforest:accessories-common:${accessories_version}-mojmap")
+    compileOnly("maven.modrinth:vvuO3ImH:${curios_version}")
 }
 
 configurations {

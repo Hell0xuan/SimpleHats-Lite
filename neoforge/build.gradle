@@ -40,7 +40,7 @@ neoForge {
 	}
 	dependencies {
         annotationProcessor implementation("io.wispforest:owo-lib-neoforge:${owo_neoforge_version}")
-		implementation("io.wispforest:accessories-neoforge:${accessories_version}")
+		implementation("maven.modrinth:vvuO3ImH:${curios_version}")
 	}
 }
 

@@ -6,8 +6,7 @@ import fonnymunkey.simplehats.client.hat.HatLayer;
 import fonnymunkey.simplehats.client.hatdisplay.HatDisplayModel;
 import fonnymunkey.simplehats.client.hatdisplay.HatDisplayRenderer;
 import fonnymunkey.simplehats.common.item.HatItemDyeable;
-import io.wispforest.accessories.api.client.AccessoriesRendererRegistry;
-import io.wispforest.accessories.api.client.AccessoryRenderer;
+
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.client.resources.PlayerSkin;
 import net.minecraft.world.item.Item;
@@ -26,11 +25,7 @@ public class ClientEventHandler {
 			if(hat instanceof HatItemDyeable hatDye) {
 				event.register((stack, color) -> ((HatItemDyeable)stack.getItem()).getColor(stack), hatDye);
 			}
-			if(hat instanceof AccessoryRenderer) {
-				AccessoriesRendererRegistry.registerNoRenderer(hat);
-			}
 		}
-		AccessoriesRendererRegistry.registerNoRenderer(SimpleHatsCommon.MOD_REGISTRY.getHatSpecial());
 	}
 	
 	@SubscribeEvent

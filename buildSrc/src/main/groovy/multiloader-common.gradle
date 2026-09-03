@@ -42,6 +42,17 @@ repositories {
         name = 'BlameJared'
         url = 'https://maven.blamejared.com'
     }
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = "Modrinth"
+                url = "https://api.modrinth.com/maven"
+            }
+        }
+        filter {
+            includeGroup "maven.modrinth"
+        }
+    }
 }
 
 // Declare capabilities on the outgoing configurations.
@@ -100,7 +111,7 @@ processResources {
             "forge_loader_version_range"   : forge_loader_version_range,
             'credits'                      : credits,
             'java_version'                 : java_version,
-			'accessories_version'		   : accessories_version,
+			'curios_version'		       : curios_version,
 			'owo_version'		           : owo_version,
             'owo_neoforge_version'		   : owo_neoforge_version
     ]

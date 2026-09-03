@@ -17,7 +17,7 @@ dependencies {
     modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
 
     annotationProcessor modImplementation("io.wispforest:owo-lib:${owo_version}")
-	modImplementation("io.wispforest:accessories-fabric:${accessories_version}")
+	modImplementation("io.wispforest:accessories-fabric:${curios_version}")
 }
 
 loom {

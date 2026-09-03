@@ -2,10 +2,10 @@ package fonnymunkey.simplehats.mixin;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import fonnymunkey.simplehats.common.item.HatItem;
-import io.wispforest.accessories.api.AccessoriesCapability;
-import io.wispforest.accessories.api.AccessoriesContainer;
-import io.wispforest.accessories.api.EquipmentChecking;
-import io.wispforest.accessories.api.slot.SlotEntryReference;
+import top.theillusivec4.curios.api.CuriosApi;
+import top.theillusivec4.curios.api.type.inventory.IDynamicStackHandler;
+import net.minecraft.core.NonNullList;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer;
@@ -30,19 +30,26 @@ public abstract class MixinHumanoidArmorLayer {
     )
     public void simplehats_renderArmorPiece(PoseStack matrices, MultiBufferSource vertexConsumers, LivingEntity entity, EquipmentSlot armorSlot, int light, HumanoidModel<LivingEntity> model, float limbSwing, float limbSwingAmount, float partialTick, float ageInTicks, float netHeadYaw, float headPitch, CallbackInfo ci) {
         if(entity instanceof Player && armorSlot.equals(EquipmentSlot.HEAD)) {
-            Optional.ofNullable(AccessoriesCapability.get(entity)).ifPresent(component -> {
-                SlotEntryReference slotCos = component.getFirstEquipped(stack -> stack.getItem() instanceof HatItem, EquipmentChecking.COSMETICALLY_OVERRIDABLE);
-                SlotEntryReference slotNonCos = component.getFirstEquipped(stack -> stack.getItem() instanceof HatItem, EquipmentChecking.ACCESSORIES_ONLY);
-                boolean hide = false;
-                if(slotCos != null) {
-                    AccessoriesContainer container = slotCos.reference().slotContainer();
-                    if(container != null && container.shouldRender(slotCos.reference().slot())) hide = true;
-                }
-                if(slotNonCos != null) {
-                    AccessoriesContainer container = slotNonCos.reference().slotContainer();
-                    if(container != null && container.shouldRender(slotNonCos.reference().slot())) hide = true;
-                }
-                if(hide) ci.cancel();
+            CuriosApi.getCuriosInventory(entity).ifPresent(handler -> {
+                handler.getCurios().forEach((id, stacksHandler) -> {
+                    if (stacksHandler.isVisible() && "head".equals(stacksHandler.getIdentifier())) {
+                        IDynamicStackHandler stackHandler = stacksHandler.getStacks();
+                        IDynamicStackHandler cosmeticStacksHandler = stacksHandler.getCosmeticStacks();
+                        for (int i = 0; i < stackHandler.getSlots(); i++) {
+                            ItemStack stack = cosmeticStacksHandler.getStackInSlot(i);
+                            NonNullList<Boolean> renderStates = stacksHandler.getRenders();
+                            boolean renderable = renderStates.size() > i && renderStates.get(i);
+
+                            if (stack.isEmpty() && renderable) {
+                                stack = stackHandler.getStackInSlot(i);
+                            }
+
+                            if (!stack.isEmpty() && stack.getItem() instanceof HatItem) {
+                                ci.cancel();
+                            }
+                        }
+                    }
+                });
             });
         }
     }

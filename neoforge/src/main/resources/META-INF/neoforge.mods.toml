@@ -26,9 +26,9 @@ versionRange = "${minecraft_version_range}"
 ordering = "NONE"
 side = "BOTH"
 [[dependencies.${mod_id}]]
-modId = "accessories"
+modId = "curios"
 type="required"
-versionRange = "[${accessories_version},)"
+versionRange = "[${curios_version},)"
 ordering = "NONE"
 side = "BOTH"
 [[dependencies.${mod_id}]]

@@ -5,10 +5,9 @@ import com.mojang.math.Axis;
 import fonnymunkey.simplehats.common.init.SimpleHatsConfigAbstract;
 import fonnymunkey.simplehats.common.item.HatItem;
 import fonnymunkey.simplehats.util.HatEntry;
-import io.wispforest.accessories.api.AccessoriesCapability;
-import io.wispforest.accessories.api.AccessoriesContainer;
-import io.wispforest.accessories.api.EquipmentChecking;
-import io.wispforest.accessories.api.slot.SlotEntryReference;
+import top.theillusivec4.curios.api.CuriosApi;
+import top.theillusivec4.curios.api.type.inventory.IDynamicStackHandler;
+import net.minecraft.core.NonNullList;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.EntityModel;
@@ -40,24 +39,28 @@ public class HatLayer<T extends LivingEntity, M extends EntityModel<T> & HeadedM
 		//Hacky fix for first person render mods also rendering player layers over the camera
 		if(livingEntity == Minecraft.getInstance().cameraEntity && Minecraft.getInstance().options.getCameraType() == CameraType.FIRST_PERSON && SimpleHatsConfigAbstract.forceFirstPersonNoRender()) return;
 		
-		Optional.ofNullable(AccessoriesCapability.get(livingEntity)).ifPresent(component -> {
-			SlotEntryReference slotCos = component.getFirstEquipped(stack -> stack.getItem() instanceof HatItem, EquipmentChecking.COSMETICALLY_OVERRIDABLE);
-			SlotEntryReference slotNonCos = component.getFirstEquipped(stack -> stack.getItem() instanceof HatItem, EquipmentChecking.ACCESSORIES_ONLY);
-			boolean renderingCos = false;
-			if(slotCos != null) {
-				AccessoriesContainer container = slotCos.reference().slotContainer();
-				if(container != null && container.shouldRender(slotCos.reference().slot())) {
-					renderingCos = true;
-					render(slotCos.stack(), poseStack, buffer, packedLight, livingEntity, limbSwing, limbSwingAmount, partialTicks, age, netHeadYaw, headPitch);
-				}
-			}
-			if(slotNonCos != null && !renderingCos) {
-				AccessoriesContainer container = slotNonCos.reference().slotContainer();
-				if(container != null && container.shouldRender(slotNonCos.reference().slot())) {
-					render(slotNonCos.stack(), poseStack, buffer, packedLight, livingEntity, limbSwing, limbSwingAmount, partialTicks, age, netHeadYaw, headPitch);
-				}
-			}
-		});
+		CuriosApi.getCuriosInventory(livingEntity)
+				 .ifPresent(handler -> handler.getCurios()
+											  .forEach((id, stacksHandler) -> {
+												  if(stacksHandler.isVisible() && "head".equals(stacksHandler.getIdentifier())) {
+													  
+													  IDynamicStackHandler stackHandler = stacksHandler.getStacks();
+													  IDynamicStackHandler cosmeticStacksHandler = stacksHandler.getCosmeticStacks();
+													  for(int i = 0; i < stackHandler.getSlots(); i++) {
+														  ItemStack stack = cosmeticStacksHandler.getStackInSlot(i);
+														  NonNullList<Boolean> renderStates = stacksHandler.getRenders();
+														  boolean renderable = renderStates.size() > i && renderStates.get(i);
+														  
+														  if(stack.isEmpty() && renderable) {
+															  stack = stackHandler.getStackInSlot(i);
+														  }
+														  
+														  if(!stack.isEmpty() && stack.getItem() instanceof HatItem) {
+															  render(stack, poseStack, buffer, packedLight, livingEntity, limbSwing, limbSwingAmount, partialTicks, age, netHeadYaw, headPitch);
+														  }
+													  }
+												  }
+											  }));
 	}
 	
 	private void render(ItemStack itemStack, PoseStack poseStack, MultiBufferSource buffer, int packedLight, T livingEntity, float limbSwing, float limbSwingAmount, float partialTicks, float age, float netHeadYaw, float headPitch) {
