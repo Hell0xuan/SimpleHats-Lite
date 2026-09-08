@@ -1,7 +1,7 @@
 modLoader = "javafml" #mandatory
 loaderVersion = "${neoforge_loader_version_range}" #mandatory
 license = "${license}" # Review your options at https://choosealicense.com/.
-issueTrackerURL="https://github.com/fonnymunkey/SimpleHats/issues" #optional
+issueTrackerURL="https://github.com/Hell0_xuan/SimpleHats/issues" #optional
 [[mods]] #mandatory
 modId = "${mod_id}" #mandatory
 version = "${version}" #mandatory
@@ -29,12 +29,6 @@ side = "BOTH"
 modId = "curios"
 type="required"
 versionRange = "[${curios_version},)"
-ordering = "NONE"
-side = "BOTH"
-[[dependencies.${mod_id}]]
-modId = "owo"
-type="required"
-versionRange = "[${owo_neoforge_version},)"
 ordering = "NONE"
 side = "BOTH"
 

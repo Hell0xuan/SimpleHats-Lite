@@ -18,8 +18,6 @@ neoForge {
 }
 
 repositories {
-    maven { url "https://maven.fabricmc.net/" }
-    maven { url = "https://maven.wispforest.io/releases" }
 }
 
 dependencies {
@@ -28,7 +26,6 @@ dependencies {
     compileOnly group: 'io.github.llamalad7', name: 'mixinextras-common', version: '0.3.5'
     annotationProcessor group: 'io.github.llamalad7', name: 'mixinextras-common', version: '0.3.5'
 
-    api annotationProcessor("io.wispforest:owo-lib:${owo_version}")
     compileOnly("maven.modrinth:vvuO3ImH:${curios_version}")
 }
 

@@ -5,6 +5,9 @@ plugins {
 
 neoForge {
     version = neoforge_version
+    
+    // Set custom jar name
+    base.archivesName.set("SimplerHatsLite-NeoForge-${minecraft_version}")
     // Automatically enable neoforge AccessTransformers if the file exists
     def at = project(':common').file('src/main/resources/META-INF/accesstransformer.cfg')
     if (at.exists()) {
@@ -41,6 +44,7 @@ neoForge {
 	dependencies {
         annotationProcessor implementation("io.wispforest:owo-lib-neoforge:${owo_neoforge_version}")
 		implementation("maven.modrinth:vvuO3ImH:${curios_version}")
+        compileOnly("maven.modrinth:nvQzSEkH:15.10.6+neoforge")
 	}
 }
 
